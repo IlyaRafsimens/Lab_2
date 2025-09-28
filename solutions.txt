@@ -1,0 +1,244 @@
+Мои решения:
+№1
+function createPhoneNumber(numbers) {
+    return `(${numbers.slice(0,3).join('')}) ${numbers.slice(3,6).join('')}-${numbers.slice(6).join('')}`;
+}
+
+function canBeSumOfTwoCubesInTwoWays(n) {
+  const ways = [];
+  const max = Math.floor(Math.cbrt(n)) + 1;
+  
+  for (let a = 1; a <= max; a++) {
+    for (let b = a + 1; b <= max; b++) {
+      if (a**3 + b**3 === n) {
+        ways.push([a, b]);
+      }
+    }
+  }
+  
+  return ways.length >= 2 && new Set(ways.flat()).size === 4;
+}
+
+console.log(createPhoneNumber([1, 2, 3, 4, 5, 6, 7, 8, 9, 0]));
+console.log(canBeSumOfTwoCubesInTwoWays(1729));
+console.log(canBeSumOfTwoCubesInTwoWays(4104)); 
+console.log(canBeSumOfTwoCubesInTwoWays(42));   
+
+
+№2
+
+function ipv4Parser(ip, subnet) {
+    const ipOctets = ip.split('.').map(Number);
+    const subnetOctets = subnet.split('.').map(Number);
+    
+    const network = ipOctets.map((o, i) => o & subnetOctets[i]).join('.');
+    const host = ipOctets.map((o, i) => o & ~subnetOctets[i]).join('.');
+    
+    return [network, host];
+}
+
+№3
+function whatCentury(year) {
+    const century = Math.ceil(year / 100);
+    
+    if (century % 100 >= 11 && century % 100 <= 13) return century + 'th';
+    
+    switch (century % 10) {
+        case 1: return century + 'st';
+        case 2: return century + 'nd';
+        case 3: return century + 'rd';
+        default: return century + 'th';
+    }
+}
+№4
+function findMissing(arr) {
+    const step = (arr[arr.length - 1] - arr[0]) / arr.length;
+    
+    for (let i = 0; i < arr.length - 1; i++) {
+        if (arr[i + 1] - arr[i] !== step) {
+            return arr[i] + step;
+        }
+    }
+}
+№5
+function primeFactors(n) {
+    const factors = {};
+    let divisor = 2;
+    
+    while (n > 1) {
+        if (n % divisor === 0) {
+            factors[divisor] = (factors[divisor] || 0) + 1;
+            n /= divisor;
+        } else {
+            divisor++;
+        }
+    }
+    
+    return Object.entries(factors)
+        .map(([p, c]) => c > 1 ? `(${p}**${c})` : `(${p})`)
+        .join('');
+}
+№6
+function toWeirdCase(string) {
+    return string.split(' ').map(word => 
+        word.split('').map((char, i) => 
+            i % 2 === 0 ? char.toUpperCase() : char.toLowerCase()
+        ).join('')
+    ).join(' ');
+}
+№7
+function wave(str) {
+    const result = [];
+    
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] !== ' ') {
+            result.push(str.slice(0, i) + str[i].toUpperCase() + str.slice(i + 1));
+        }
+    }
+    
+    return result;
+}
+№8
+function expandedForm(num) {
+    const str = num.toString();
+    const result = [];
+    
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] !== '0') {
+            result.push(str[i] + '0'.repeat(str.length - i - 1));
+        }
+    }
+    
+    return result.join(' + '); 
+}
+№9
+function solution(str) {
+    const result = [];
+    
+    for (let i = 0; i < str.length; i += 2) {
+        result.push(str.slice(i, i + 2));
+    }
+    
+    if (str.length % 2 !== 0) {
+        result[result.length - 1] += '_';
+    }
+    
+    return result;
+}
+№10
+function bingo(ticket, win) {
+    const miniWins = ticket.filter(([str, num]) => 
+        str.split('').some(char => char.charCodeAt(0) === num)
+    ).length;
+    
+    return miniWins >= win ? 'Winner!' : 'Loser!';
+}
+№11
+function domainName(url) {
+    return url.replace(/https?:\/\//, '')
+             .replace(/www\./, '')
+             .split('.')[0];
+}
+№12
+function longest(arr, n) {
+  const sorted = arr
+  .map((str, i) => ({str, i}))
+  .sort((a, b) => b.str.length - a.str.length || a.i - b.i);
+  return sorted[n - 1].str;
+  }
+№13
+function hexStringToRGB(hexString) {
+    const hex = hexString.slice(1);
+    return {
+        r: parseInt(hex.slice(0, 2), 16),
+        g: parseInt(hex.slice(2, 4), 16),
+        b: parseInt(hex.slice(4, 6), 16)
+    };
+}
+№14
+function isCircleSorted(arr) {
+  if(arr.length <= 1) return true;
+  let disorderCount = 0;
+  
+  for (let i = 0; i < arr.length; i++) {
+        const current = arr[i];
+        const next = arr[(i + 1) % arr.length]; 
+    if (current > next) 
+      {
+        disorderCount++;
+      }
+    
+    if (disorderCount > 1) return false;
+    }
+  return true;
+  }
+№15
+function howManyTimes(time1,time2){
+  let total = 0;
+  let current = new Date(time1);
+  const end = new Date(time2);
+  
+  const get12Hour = (date) => date.getHours() % 12 || 12;
+  while (current < end)
+    {
+      const time = current.getTime();
+      const mins = current.getMinutes();
+      const secs = current.getSeconds();
+      
+      if (mins === 0 && secs === 0) 
+      {
+          const strikes = get12Hour(current);
+          const strikeTime = time + strikes * 1000;
+        
+      if (strikeTime <= end.getTime()) {
+            total += strikes;
+            current = new Date(strikeTime);
+            continue;
+        }
+        else 
+          {
+            total += Math.floor((end.getTime()- time) / 1000);
+            break;
+            
+          }
+        }
+        
+      if (mins === 30 && secs === 0) {
+            if (time + 1000 <= end.getTime()) {
+                total++;
+                current = new Date(time + 1000);
+                continue;
+            } else {
+                break;
+            }
+        }
+        
+        current = new Date(time + 1000);
+    }
+    
+    return total;
+}
+№16
+Array.prototype.square = function() { return this.map(x => x * x); }
+Array.prototype.cube = function() { return this.map(x => x * x * x); }
+Array.prototype.average = function() { 
+  return this.length ? this.reduce((a, b) => a + b) / this.length : NaN; 
+}
+Array.prototype.sum = function() { return this.reduce((a, b) => a + b, 0); }
+Array.prototype.even = function() { return this.filter(x => x % 2 === 0); }
+Array.prototype.odd = function() { return this.filter(x => x % 2 !== 0); }
+№17
+function cache(func) {
+    const cache = new Map();
+    
+    return function(...args) {
+        const key = JSON.stringify(args);
+        if (cache.has(key)) {
+            return cache.get(key);
+        }
+        
+        const result = func.apply(this, args);
+        cache.set(key, result);
+        return result;
+    };
+}
